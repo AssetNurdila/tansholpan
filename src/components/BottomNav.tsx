@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { BarChart3, BookOpen, ClipboardCheck, Home, PenLine } from "lucide-react";
+import { BarChart3, BookOpen, ClipboardCheck, Home, MessageCircle, PenLine } from "lucide-react";
 
 const TABS = [
   { to: "/", label: "Главная", icon: Home, exact: true },
@@ -7,6 +7,7 @@ const TABS = [
   { to: "/trainer", label: "Тренажёр", icon: PenLine, exact: false },
   { to: "/tests", label: "Тесты", icon: ClipboardCheck, exact: false },
   { to: "/progress", label: "Прогресс", icon: BarChart3, exact: false },
+  { to: "/assistant", label: "Помощник", icon: MessageCircle, exact: false },
 ] as const;
 
 export function BottomNav() {
