@@ -159,11 +159,7 @@ function Home() {
           link={
             <Link
               to="/trainer"
-              search={
-                continueRule
-                  ? { rule: continueRule.id, count: todayGoal }
-                  : { mode: "mixed", count: todayGoal }
-              }
+              search={continueRule ? { rule: continueRule.id, mode: "ai" } : { mode: "mixed" }}
               className="absolute inset-0 rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
               aria-label="Продолжить занятие"
             />
@@ -176,7 +172,7 @@ function Home() {
           link={
             <Link
               to="/trainer"
-              search={{ rule: weak.id, count: 5 }}
+              search={{ rule: weak.id, mode: "ai" }}
               className="absolute inset-0 rounded-2xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-ring"
               aria-label="Повторить слабое правило"
             />

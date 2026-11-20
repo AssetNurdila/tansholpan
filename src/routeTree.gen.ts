@@ -15,6 +15,7 @@ import { Route as ProgressRouteImport } from './routes/progress'
 import { Route as TestsRouteImport } from './routes/tests'
 import { Route as TrainerRouteImport } from './routes/trainer'
 import { Route as ApiChatRouteImport } from './routes/api.chat'
+import { Route as ApiExerciseRouteImport } from './routes/api.exercise'
 import { Route as RulesIndexRouteImport } from './routes/rules.index'
 import { Route as RulesRuleIdRouteImport } from './routes/rules.$ruleId'
 
@@ -48,6 +49,11 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiExerciseRoute = ApiExerciseRouteImport.update({
+  id: '/api/exercise',
+  path: '/api/exercise',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RulesIndexRoute = RulesIndexRouteImport.update({
   id: '/rules/',
   path: '/rules/',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/tests': typeof TestsRoute
   '/trainer': typeof TrainerRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/exercise': typeof ApiExerciseRoute
   '/rules/$ruleId': typeof RulesRuleIdRoute
   '/rules/': typeof RulesIndexRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/tests': typeof TestsRoute
   '/trainer': typeof TrainerRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/exercise': typeof ApiExerciseRoute
   '/rules/$ruleId': typeof RulesRuleIdRoute
   '/rules': typeof RulesIndexRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/tests': typeof TestsRoute
   '/trainer': typeof TrainerRoute
   '/api/chat': typeof ApiChatRoute
+  '/api/exercise': typeof ApiExerciseRoute
   '/rules/$ruleId': typeof RulesRuleIdRoute
   '/rules/': typeof RulesIndexRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/tests'
     | '/trainer'
     | '/api/chat'
+    | '/api/exercise'
     | '/rules/$ruleId'
     | '/rules/'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/tests'
     | '/trainer'
     | '/api/chat'
+    | '/api/exercise'
     | '/rules/$ruleId'
     | '/rules'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/tests'
     | '/trainer'
     | '/api/chat'
+    | '/api/exercise'
     | '/rules/$ruleId'
     | '/rules/'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   TestsRoute: typeof TestsRoute
   TrainerRoute: typeof TrainerRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiExerciseRoute: typeof ApiExerciseRoute
   RulesRuleIdRoute: typeof RulesRuleIdRoute
   RulesIndexRoute: typeof RulesIndexRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/exercise': {
+      id: '/api/exercise'
+      path: '/api/exercise'
+      fullPath: '/api/exercise'
+      preLoaderRoute: typeof ApiExerciseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rules/': {
       id: '/rules/'
       path: '/rules'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestsRoute: TestsRoute,
   TrainerRoute: TrainerRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiExerciseRoute: ApiExerciseRoute,
   RulesRuleIdRoute: RulesRuleIdRoute,
   RulesIndexRoute: RulesIndexRoute,
 }
