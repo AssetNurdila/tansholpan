@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BottomNav } from "../components/BottomNav";
+import { usePreferences } from "../hooks/use-preferences";
 
 function NotFoundComponent() {
   return (
@@ -83,9 +84,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ОрфоЛаб — тренажёр орфографии" },
-      { name: "description", content: "Короткие занятия по орфографии русского языка: правила, упражнения, тесты и прогресс." },
+      {
+        name: "description",
+        content:
+          "Короткие занятия по орфографии русского языка: правила, упражнения, тесты и прогресс.",
+      },
       { property: "og:title", content: "ОрфоЛаб — тренажёр орфографии" },
-      { property: "og:description", content: "Короткие занятия по орфографии русского языка: правила, упражнения, тесты и прогресс." },
+      {
+        property: "og:description",
+        content:
+          "Короткие занятия по орфографии русского языка: правила, упражнения, тесты и прогресс.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#f8f4ec" },
@@ -96,6 +105,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -126,12 +138,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  usePreferences();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="min-h-dvh">
-        <main className="mx-auto max-w-xl px-4 pb-32 pt-6 sm:pt-10">
+      <div className="min-h-dvh lg:pl-60">
+        <main className="mx-auto max-w-3xl px-4 pb-32 pt-6 sm:px-6 sm:pt-10 lg:pb-12">
           <Outlet />
         </main>
         <BottomNav />

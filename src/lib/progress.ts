@@ -17,7 +17,7 @@ export interface Mastery {
 
 export const MASTERY_WINDOW = 20;
 export const RECENT_EXCLUDE = 5;
-export const DAILY_GOAL = 20;
+export const DAILY_GOAL = 5;
 export const MASTERED_AT = 80;
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -135,6 +135,66 @@ export function pickWeakExercises(
     if (ex) picked.push(ex);
   }
   return picked;
+}
+
+/** A short adaptive mix: mostly weak rules, some developing rules, a little review. */
+export function pickAdaptive(
+  rules: Rule[],
+  attempts: Attempt[],
+  count = 5,
+  random = Math.random,
+  dueRuleIds: string[] = [],
+): Exercise[] {
+  const ranked = rules.map((rule) => ({ rule, mastery: ruleMastery(attempts, rule.id) }));
+  const weak = ranked.filter((x) => x.mastery.total && x.mastery.percent < 70);
+  const medium = ranked.filter(
+    (x) => !x.mastery.total || (x.mastery.percent >= 70 && x.mastery.percent < MASTERED_AT),
+  );
+  const known = ranked.filter((x) => x.mastery.total && x.mastery.percent >= MASTERED_AT);
+  const picked: Exercise[] = [];
+  const addFrom = (pool: typeof ranked, amount: number) => {
+    if (!pool.length) return;
+    const recent = recentIds(attempts);
+    const already = new Set(picked.map((e) => e.id));
+    const candidates = pool.flatMap(({ rule }) => {
+      const history = attempts.filter((a) => a.rule_id === rule.id).slice(-5);
+      const easier = history.length >= 3 && history.slice(-3).every((a) => !a.correct);
+      const harder = history.length >= 5 && history.every((a) => a.correct);
+      const level = (e: Exercise) =>
+        e.type === "find_error" ? 3 : e.type === "choose_option" ? 2 : 1;
+      return rule.exercises
+        .filter((e) => !recent.has(e.id) && !already.has(e.id))
+        .map((exercise) => ({
+          exercise,
+          priority: easier ? 3 - level(exercise) : harder ? level(exercise) : 0,
+        }));
+    });
+    const ordered = shuffle(candidates, random).sort((a, b) => b.priority - a.priority);
+    picked.push(...ordered.slice(0, Math.max(0, amount)).map(({ exercise }) => exercise));
+  };
+  const due = ranked.filter(({ rule }) => dueRuleIds.includes(rule.id));
+  addFrom(due, Math.min(Math.max(1, Math.ceil(count * 0.4)), count));
+  addFrom(weak, Math.max(0, Math.round(count * 0.6) - picked.length));
+  addFrom(medium, Math.max(0, Math.round(count * 0.3) - picked.length));
+  addFrom(known, count - picked.length);
+  if (picked.length < count)
+    picked.push(
+      ...pickMixed(
+        rules,
+        [
+          ...attempts,
+          ...picked.map((e) => ({
+            exercise_id: e.id,
+            rule_id: e.rule_id,
+            correct: false,
+            timestamp: Date.now(),
+          })),
+        ],
+        count - picked.length,
+        random,
+      ),
+    );
+  return shuffle(picked, random).slice(0, count);
 }
 
 /** Round-robin across shuffled rules so topics alternate; skips the last few exercises. */

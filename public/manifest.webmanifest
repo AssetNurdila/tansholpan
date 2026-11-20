@@ -1,0 +1,11 @@
+{
+  "name": "ОрфоЛаб — тренажёр орфографии",
+  "short_name": "ОрфоЛаб",
+  "description": "Короткие занятия по русской орфографии",
+  "lang": "ru",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f4ec",
+  "theme_color": "#f8f4ec",
+  "icons": [{ "src": "/orfolab-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

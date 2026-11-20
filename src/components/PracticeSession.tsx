@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, PartyPopper } from "lucide-react";
+import { ArrowRight, PartyPopper, Lightbulb } from "lucide-react";
 import { useState } from "react";
 
 import { ExercisePrompt } from "@/components/ExercisePrompt";
@@ -9,7 +9,7 @@ import { RuleRecommendations, type SessionResult } from "@/components/RuleRecomm
 import { SessionProgress } from "@/components/SessionProgress";
 import { Button } from "@/components/ui/button";
 import { useProgress } from "@/hooks/use-progress";
-import type { Exercise } from "@/lib/rules";
+import { getRule, type Exercise } from "@/lib/rules";
 
 export function PracticeSession({ title, build }: { title: string; build: () => Exercise[] }) {
   const { record } = useProgress();
@@ -17,12 +17,14 @@ export function PracticeSession({ title, build }: { title: string; build: () => 
   const [index, setIndex] = useState(0);
   const [chosen, setChosen] = useState<string | null>(null);
   const [results, setResults] = useState<SessionResult[]>([]);
+  const [hint, setHint] = useState(false);
 
   const restart = () => {
     setExercises(build());
     setIndex(0);
     setChosen(null);
     setResults([]);
+    setHint(false);
   };
 
   if (exercises.length === 0) {
@@ -42,6 +44,7 @@ export function PracticeSession({ title, build }: { title: string; build: () => 
 
   const next = () => {
     setChosen(null);
+    setHint(false);
     setIndex((i) => i + 1);
   };
 
@@ -52,6 +55,34 @@ export function PracticeSession({ title, build }: { title: string; build: () => 
       <SessionProgress title={title} index={index} total={exercises.length} exitTo="/trainer" />
       <div key={current.id} className="animate-pop-in space-y-6">
         <ExercisePrompt exercise={current} revealed={chosen !== null} />
+        <div>
+          <Button
+            variant="outline"
+            className="min-h-11"
+            onClick={() => {
+              setHint(true);
+              try {
+                localStorage.setItem(
+                  "orfolab:hints:last",
+                  JSON.stringify({ exercise_id: current.id, at: Date.now() }),
+                );
+              } catch {
+                /* best effort */
+              }
+            }}
+          >
+            <Lightbulb />
+            Подсказка
+          </Button>
+          {hint && (
+            <p
+              role="status"
+              className="mt-3 rounded-xl bg-primary-soft p-4 text-base text-accent-foreground"
+            >
+              Подсказка: {getRule(current.rule_id)?.check_algorithm[0] ?? current.explanation}
+            </p>
+          )}
+        </div>
         <div className={twoCols ? "grid grid-cols-2 gap-3" : "grid gap-3"}>
           {current.options.map((o) => (
             <OptionButton
@@ -66,6 +97,21 @@ export function PracticeSession({ title, build }: { title: string; build: () => 
         {chosen !== null && (
           <>
             <Feedback exercise={current} correct={chosen === current.answer} />
+            {results.slice(-3).length === 3 &&
+              results
+                .slice(-3)
+                .every((r) => !r.correct && r.exercise.rule_id === current.rule_id) && (
+                <p className="rounded-xl bg-primary-soft p-4 text-base">
+                  Давай спокойно повторим это правило, а затем попробуем задание полегче.{" "}
+                  <Link
+                    to="/rules/$ruleId"
+                    params={{ ruleId: current.rule_id }}
+                    className="font-semibold text-primary underline"
+                  >
+                    Открыть правило
+                  </Link>
+                </p>
+              )}
             <Button variant="hero" size="xl" onClick={next} autoFocus>
               {index + 1 < exercises.length ? "Дальше" : "Итоги"} <ArrowRight />
             </Button>
@@ -76,7 +122,13 @@ export function PracticeSession({ title, build }: { title: string; build: () => 
   );
 }
 
-function PracticeSummary({ results, onRestart }: { results: SessionResult[]; onRestart: () => void }) {
+function PracticeSummary({
+  results,
+  onRestart,
+}: {
+  results: SessionResult[];
+  onRestart: () => void;
+}) {
   const correct = results.filter((r) => r.correct).length;
   return (
     <div className="animate-pop-in space-y-5">
@@ -93,7 +145,9 @@ function PracticeSummary({ results, onRestart }: { results: SessionResult[]; onR
           Ещё раз
         </Button>
         <Button variant="outline" size="xl" asChild>
-          <Link to="/trainer" search={{}}>К выбору темы</Link>
+          <Link to="/trainer" search={{}}>
+            К выбору темы
+          </Link>
         </Button>
       </div>
     </div>

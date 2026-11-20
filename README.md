@@ -24,3 +24,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## AI-помощник
+
+Для локального запуска создай `.dev.vars` в корне проекта и добавь `GROQ_API_KEY=...`, затем запусти `npm run dev`. Для опубликованного сайта добавь `GROQ_API_KEY` в Secrets проекта Lovable. Ключ хранится только на сервере.

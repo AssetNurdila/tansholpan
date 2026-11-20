@@ -20,13 +20,14 @@ export function Feedback({ exercise, correct }: { exercise: Exercise; correct: b
         )}
       >
         <Icon className="size-7 shrink-0" aria-hidden />
-        {correct ? "Верно!" : "Пока неверно"}
+        {correct ? "Верно!" : "Почти — запомним это!"}
       </p>
       {!correct && (
         <p className="mt-2 text-base">
           {exercise.type === "find_error" ? (
             <>
-              Ошибка в слове <strong>«{exercise.answer}»</strong>, правильно: <strong>{exercise.correction}</strong>
+              Ошибка в слове <strong>«{exercise.answer}»</strong>, правильно:{" "}
+              <strong>{exercise.correction}</strong>
             </>
           ) : (
             <>
