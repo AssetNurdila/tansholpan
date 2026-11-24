@@ -134,7 +134,7 @@ function PracticeSummary({
     <div className="animate-pop-in space-y-5">
       <div className="card-surface p-6 text-center">
         <PartyPopper className="mx-auto size-10 text-streak" aria-hidden />
-        <h1 className="mt-3 text-3xl font-semibold">Занятие завершено</h1>
+        <h1 className="mt-3 text-[2.35rem] font-bold">Занятие завершено</h1>
         <p className="mt-2 text-lg">
           Верно: <strong>{correct}</strong> из {results.length}
         </p>

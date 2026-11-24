@@ -50,12 +50,15 @@ function RulePage() {
         <ArrowLeft className="size-5" /> Все правила
       </Link>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-semibold">{rule.title}</h1>
+        <h1 className="text-[2.35rem] font-bold">{rule.title}</h1>
         <Button variant="outline" className="min-h-11" onClick={() => setPresentation(true)}>
           Режим урока
         </Button>
       </div>
-      <p className="card-surface border-l-4 border-primary p-5 text-lg leading-relaxed">
+      <p className="ornament" aria-hidden>
+        ❦
+      </p>
+      <p className="drop-cap card-surface p-6 text-lg leading-[1.7]">
         {rule.explanation}
       </p>
       <Section title="Как узнать">
@@ -65,7 +68,7 @@ function RulePage() {
         <ol className="space-y-3">
           {rule.check_algorithm.map((step, i) => (
             <li key={step} className="flex gap-3">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-gold font-display text-lg font-bold text-primary">
                 {i + 1}
               </span>
               <span>{step}</span>
@@ -95,12 +98,12 @@ function RulePage() {
           </ul>
         </Section>
       </div>
-      <div className="rounded-2xl border border-amber-300/60 bg-amber-50 p-5 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
+      <div className="epigraph rounded-r-[4px] bg-gold-soft/50 p-5 pl-6 not-italic text-foreground">
         <h2 className="flex items-center gap-2 text-xl font-semibold">
-          <Lightbulb className="size-5" />
+          <Lightbulb className="size-5 text-gold-strong" />
           Исключения и ловушки
         </h2>
-        <ul className="mt-3 list-disc space-y-2 pl-5">
+        <ul className="mt-3 list-disc space-y-2 pl-5 italic marker:text-gold">
           {rule.exceptions.map((e) => (
             <li key={e}>{e}</li>
           ))}
@@ -113,13 +116,13 @@ function RulePage() {
             <ChevronDown className="transition-transform group-data-[state=open]:rotate-180" />
           </Button>
         </CollapsibleTrigger>
-        <CollapsibleContent className="mt-4 rounded-2xl bg-muted p-5 text-base leading-relaxed">
+        <CollapsibleContent className="drop-cap mt-4 rounded-[4px] border border-border bg-card/70 p-5 text-base leading-[1.7]">
           <p>
             {rule.explanation} {rule.how_to_recognize}
           </p>
         </CollapsibleContent>
       </Collapsible>
-      <div className="fixed inset-x-0 bottom-16 z-30 border-t bg-background/90 p-3 backdrop-blur sm:bottom-0">
+      <div className="fixed inset-x-0 bottom-16 z-30 border-t border-gold/40 bg-background/95 p-3 backdrop-blur lg:bottom-0 lg:pl-60">
         <Button variant="hero" size="xl" className="mx-auto min-h-12 max-w-xl" asChild>
           <Link to="/trainer" search={{ rule: rule.id }}>
             <PenLine />
@@ -158,7 +161,7 @@ function PresentationView({ rule, onClose }: { rule: Rule; onClose: () => void }
       className="fixed inset-0 z-[60] flex min-h-dvh flex-col bg-background px-5 py-6 sm:px-10 sm:py-8"
     >
       <header className="flex items-center justify-between gap-3">
-        <p className="font-semibold text-muted-foreground">
+        <p className="smallcaps font-bold text-muted-foreground">
           Режим урока · {index + 1}/{slides.length}
         </p>
         <Button variant="outline" className="min-h-11" onClick={onClose}>
@@ -172,10 +175,10 @@ function PresentationView({ rule, onClose }: { rule: Rule; onClose: () => void }
             style={{ width: `${((index + 1) / slides.length) * 100}%` }}
           />
         </div>
-        <p className="text-base font-semibold uppercase tracking-wide text-primary">
+        <p className="smallcaps text-base font-bold text-primary">
           {slide.title}
         </p>
-        <p className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-6xl">
+        <p className="mt-4 font-display text-4xl font-bold leading-tight sm:text-6xl">
           {slide.text}
         </p>
         {slide.choices && (
@@ -230,7 +233,7 @@ function PresentationView({ rule, onClose }: { rule: Rule; onClose: () => void }
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="card-surface p-5 text-base leading-relaxed">
-      <h2 className="mb-3 text-xl font-semibold">{title}</h2>
+      <h2 className="mb-3 border-b border-gold/40 pb-2 text-2xl font-bold">{title}</h2>
       {children}
     </section>
   );

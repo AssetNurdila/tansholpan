@@ -87,13 +87,18 @@ function Home() {
     <div className="space-y-6">
       <header className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-base text-muted-foreground">ОрфоЛаб · {greeting}</p>
-          <h1 className="mt-1 text-3xl font-semibold">Твоё занятие на сегодня</h1>
+          <p className="smallcaps text-base text-muted-foreground">
+            <span className="font-display text-2xl font-bold normal-case tracking-normal text-primary [font-variant-caps:normal]">
+              ОрфоЛаб
+            </span>{" "}
+            · {greeting}
+          </p>
+          <h1 className="mt-1 text-[2.35rem] font-bold">Твоё занятие на сегодня</h1>
         </div>
         <Button
           variant="outline"
           size="icon"
-          className="size-11 shrink-0 rounded-full"
+          className="size-11 shrink-0 rounded-full border-gold/60 text-foreground hover:border-gold"
           aria-label="Настройки"
           onClick={() => setSettingsOpen(true)}
         >
@@ -103,13 +108,13 @@ function Home() {
 
       <section className="card-surface flex items-center gap-4 p-4 sm:gap-5 sm:p-5">
         <ProgressRing value={todayCount / todayGoal} size={104}>
-          <span className="font-display text-2xl font-semibold">
+          <span className="font-display text-3xl font-bold text-primary">
             {Math.min(todayCount, todayGoal)}
           </span>
-          <span className="text-xs text-muted-foreground">из {todayGoal}</span>
+          <span className="text-xs italic text-muted-foreground">из {todayGoal}</span>
         </ProgressRing>
         <div className="min-w-0 flex-1 space-y-2">
-          <p className="flex items-center gap-2 text-lg font-semibold">
+          <p className="flex items-center gap-2 font-display text-2xl font-bold">
             <Flame className="size-6 text-streak" aria-hidden />
             {streak} {plural(streak, ["день", "дня", "дней"])} подряд
           </p>
@@ -126,19 +131,19 @@ function Home() {
         {activeDays.map((d, i) => (
           <div key={i} className="flex flex-col items-center gap-1.5">
             <span
-              className={`flex size-9 items-center justify-center rounded-full text-sm ${d.active ? "bg-success-soft text-success-strong" : "bg-muted text-muted-foreground"} ${d.today ? "ring-2 ring-primary ring-offset-2 ring-offset-background" : ""}`}
+              className={`flex size-9 items-center justify-center rounded-full text-sm ${d.active ? "bg-binding text-binding-foreground" : "border border-border bg-card text-muted-foreground"} ${d.today ? "ring-1 ring-gold ring-offset-2 ring-offset-background" : ""}`}
             >
               {d.active ? <Check className="size-4" aria-label="Занимался" /> : "·"}
             </span>
-            <span className="text-xs capitalize text-muted-foreground">{d.label}</span>
+            <span className="smallcaps text-xs text-muted-foreground">{d.label}</span>
           </div>
         ))}
       </div>
 
       {!attempts.length ? (
-        <section className="card-surface border-primary/20 p-5">
-          <Sparkles className="size-6 text-primary" aria-hidden />
-          <h2 className="mt-2 text-xl font-semibold">Начнём с твоего уровня?</h2>
+        <section className="card-surface p-5">
+          <Sparkles className="size-6 text-gold-strong" aria-hidden />
+          <h2 className="mt-2 text-2xl font-bold">Начнём с твоего уровня?</h2>
           <p className="mt-1 text-base text-muted-foreground">
             Ответь на 5 вопросов — подберём удобную первую тему.
           </p>
@@ -149,6 +154,10 @@ function Home() {
           </Button>
         </section>
       ) : null}
+
+      <p className="ornament" aria-hidden>
+        ❦
+      </p>
 
       <div className="space-y-3">
         <PathCard
@@ -195,23 +204,25 @@ function Home() {
 
       <Link
         to="/assistant"
-        className="card-surface flex min-h-16 items-center gap-3 p-4 transition-shadow hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="card-surface book-lift flex min-h-16 items-center gap-3 p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <span className="flex size-10 items-center justify-center rounded-xl bg-primary-soft text-primary">
+        <span className="flex size-10 items-center justify-center rounded-[4px] border border-gold/60 text-primary">
           <MessageCircle className="size-5" aria-hidden />
         </span>
         <span className="flex-1">
-          <span className="block font-semibold">Спросить помощника</span>
-          <span className="block text-sm text-muted-foreground">Разберём правило вместе</span>
+          <span className="block font-display text-xl font-bold leading-tight">Спросить помощника</span>
+          <span className="block text-sm italic text-muted-foreground">Разберём правило вместе</span>
         </span>
         <ArrowRight className="size-4" aria-hidden />
       </Link>
 
-      <section className="rounded-2xl bg-primary-soft p-5">
-        <p className="text-sm font-semibold uppercase tracking-wide text-accent-foreground">
-          Ошибка дня
-        </p>
-        <p className="mt-1 text-lg font-medium">
+      <p className="ornament" aria-hidden>
+        ✦
+      </p>
+
+      <section className="px-1 py-1">
+        <p className="smallcaps text-sm font-bold text-primary">Ошибка дня</p>
+        <p className="epigraph mt-2 text-lg">
           {mistakeExercise
             ? mistakeExercise.common_mistake_reason
             : "Проверь безударную гласную: подбери однокоренное слово, где она под ударением."}
@@ -220,14 +231,14 @@ function Home() {
           <Link
             to="/rules/$ruleId"
             params={{ ruleId: mistake.rule_id }}
-            className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary"
+            className="font-ui mt-3 flex min-h-11 items-center justify-end gap-2 font-bold text-primary underline-offset-4 hover:underline"
           >
             Разобрать правило <ArrowRight className="size-4" />
           </Link>
         ) : (
           <Link
             to="/rules"
-            className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-primary"
+            className="font-ui mt-3 flex min-h-11 items-center justify-end gap-2 font-bold text-primary underline-offset-4 hover:underline"
           >
             Открыть правила <ArrowRight className="size-4" />
           </Link>
@@ -235,10 +246,8 @@ function Home() {
       </section>
 
       <section className="card-surface p-5">
-        <p className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
-          Следующая цель
-        </p>
-        <p className="mt-1 text-lg font-medium">
+        <p className="smallcaps text-sm font-bold text-muted-foreground">Следующая цель</p>
+        <p className="drop-cap mt-2 text-lg">
           {weak
             ? `Освоить «${weak.title}» — сейчас ${weakestRules(rules, attempts)[0]?.mastery.percent ?? 0}%`
             : `Довести правило до ${MASTERED_AT}%`}

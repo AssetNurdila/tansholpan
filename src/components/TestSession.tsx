@@ -56,12 +56,12 @@ function TestResult({ results, onRestart }: { results: SessionResult[]; onRestar
     <div className="animate-pop-in space-y-5">
       <div className="card-surface flex flex-col items-center p-6 text-center">
         <ProgressRing value={ratio} size={140}>
-          <span className="font-display text-3xl font-semibold">
+          <span className="font-display text-[2.35rem] font-bold">
             {correct}/{results.length}
           </span>
           <span className="text-sm text-muted-foreground">верно</span>
         </ProgressRing>
-        <h1 className="mt-4 text-3xl font-semibold">{verdict}</h1>
+        <h1 className="mt-4 text-[2.35rem] font-bold">{verdict}</h1>
       </div>
 
       <RuleRecommendations results={results} />

@@ -74,7 +74,7 @@ function ProgressPage() {
               state === "Знаю"
                 ? "border-success/30 bg-success-soft text-success-strong"
                 : state === "Учу"
-                  ? "border-amber-300/50 bg-amber-50 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100"
+                  ? "border-gold/60 bg-gold-soft/60 text-foreground"
                   : "border-border bg-muted text-muted-foreground";
             return (
               <Link

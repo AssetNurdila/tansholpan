@@ -9,13 +9,13 @@ export function Feedback({ exercise, correct }: { exercise: Exercise; correct: b
     <div
       role="status"
       className={cn(
-        "animate-pop-in rounded-2xl border-2 p-5",
+        "animate-pop-in rounded-[6px] border p-5 shadow-card",
         correct ? "border-success/40 bg-success-soft" : "border-destructive/40 bg-destructive-soft",
       )}
     >
       <p
         className={cn(
-          "flex items-center gap-2 text-xl font-semibold",
+          "flex items-center gap-2 font-display text-2xl font-bold",
           correct ? "text-success-strong" : "text-destructive-strong",
         )}
       >
@@ -37,10 +37,10 @@ export function Feedback({ exercise, correct }: { exercise: Exercise; correct: b
         </p>
       )}
       <p className="mt-3 text-base leading-relaxed">{exercise.explanation}</p>
-      <p className="mt-3 flex gap-2 rounded-xl bg-card/70 p-3 text-base leading-relaxed">
-        <Lightbulb className="mt-0.5 size-5 shrink-0 text-streak" aria-hidden />
+      <p className="epigraph mt-4 flex gap-2 text-base leading-relaxed">
+        <Lightbulb className="mt-1 size-5 shrink-0 text-gold-strong" aria-hidden />
         <span>
-          <span className="font-semibold">Почему ошибаются: </span>
+          <span className="smallcaps not-italic font-bold text-gold-strong">Почему ошибаются: </span>
           {exercise.common_mistake_reason}
         </span>
       </p>

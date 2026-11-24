@@ -2,13 +2,13 @@ import { cva } from "class-variance-authority";
 import { Check, X } from "lucide-react";
 
 const optionVariants = cva(
-  "flex min-h-14 w-full items-center justify-between gap-3 rounded-2xl border-2 px-5 py-3 text-left text-lg font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default",
+  "flex min-h-14 w-full items-center justify-between gap-3 rounded-[4px] border px-5 py-3 text-left text-lg font-medium shadow-card transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default",
   {
     variants: {
       state: {
-        idle: "border-border bg-card hover:border-primary/60 hover:bg-accent active:scale-[0.98]",
-        correct: "border-success bg-success-soft text-success-strong",
-        wrong: "border-destructive bg-destructive-soft text-destructive-strong",
+        idle: "border-border bg-card hover:-translate-y-px hover:border-gold hover:shadow-lift",
+        correct: "border-2 border-success bg-success-soft text-success-strong",
+        wrong: "border-2 border-destructive bg-destructive-soft text-destructive-strong",
         dim: "border-border bg-card opacity-50",
       },
     },
