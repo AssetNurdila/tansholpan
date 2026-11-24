@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Decorative author portraits live in `src/components/PortraitBackdrop.tsx` (route → portrait map) and are served as pre-processed sepia WebP via Lovable Assets pointers in `src/assets/portraits/`; only public-domain images. Why: one place to change which portrait shows where, without touching page content.

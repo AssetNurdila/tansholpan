@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BottomNav } from "../components/BottomNav";
+import { PortraitBackdrop } from "../components/PortraitBackdrop";
 import { usePreferences } from "../hooks/use-preferences";
 
 function NotFoundComponent() {
@@ -144,8 +145,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div className="min-h-dvh lg:pl-60">
-        <main className="mx-auto max-w-3xl px-4 pb-32 pt-6 sm:px-6 sm:pt-10 lg:pb-12">
+      <div className="relative min-h-dvh lg:pl-60">
+        <PortraitBackdrop />
+        <main className="relative z-10 mx-auto max-w-3xl px-4 pb-32 pt-6 sm:px-6 sm:pt-10 lg:pb-12">
           <Outlet />
         </main>
         <BottomNav />
